@@ -173,17 +173,11 @@ AboutView::AboutView()
 	transSV2->SetFontSize(be_plain_font->Size() * 0.917);
 	transSV2->Hide();
 
-/*	// home page link
-	LinkStringView* tempSV2 = new LinkStringView("", "Hailo! Home Page");
-	tempSV2->SetURLMode("https://github.com/12akakor/Hailo", true);
-	tempSV2->SetFont(be_plain_font);
-	tempSV2->SetFontSize(be_plain_font->Size() * 0.917);
-
-	// BeBits app page link
-	LinkStringView* tempSV3 = new LinkStringView("", "Hailo! page on BeBits");
-	tempSV3->SetURLMode("http://www.bebits.com/app/1", true);
-	tempSV3->SetFont(be_plain_font);
-	tempSV3->SetFontSize(be_plain_font->Size() * 0.917);*/
+	// fork credit and source link
+	LinkStringView* portSV = new LinkStringView("", "Hailo! A BumbleBe fork by Akakor");
+	portSV->SetURLMode("https://github.com/12akakor/Hailo", true);
+	portSV->SetFont(be_plain_font);
+	portSV->SetFontSize(be_plain_font->Size() * 0.917);
 
 	// Support email link
 	LinkStringView* tempSV4 = new LinkStringView("", "support@nikisoft.one");
@@ -217,6 +211,7 @@ AboutView::AboutView()
 		.Add(tempSV4)
 		.AddStrut(be_plain_font->Size() * 0.5)
 		.Add(OKButton)
+		.Add(portSV)
 		.SetInsets(B_USE_HALF_ITEM_INSETS);
 }
 
