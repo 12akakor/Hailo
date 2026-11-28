@@ -27,26 +27,3 @@ Note that Hailo! will fail to find translations and sounds if no package of it i
 ## Changelog
 
 [See CHANGELOG.md](CHANGELOG.md)
-
-### Stuff you really need to know before using this thing:
-
-While Hailo! is pretty stable, it's not perfect! It works very well for me and most other people, and have spent some serious time whumping away on the stability issues, and it's much improved... but there are still some improvements I can make.
-
-To do this, I need your help: if Hailo! crashes on you, send me a stack crawl! This is actually pretty easy... I have included information on how to do it in the file named "In case of crashes..." Also, please send me bug reports when anything weird happens. Chances are I know about it, but the more info I can get the easier it is to fix.
-
-What to do if Hailo! crashes:  
-Check out the file named "In case of crashes..."
-
-## Bug Reports!
-It would bring me endless joy if you would submit bug reports when you find a problem. Include common sense stuff like,
-
-1. What were you doing when the problem occurred?
-2. Can you reproduce the problem reliably (a biggie!!)
-3. Basic system information.
-
-Please don't send me information about things that don't work yet; believe me, I know more about that than you do! But if you find something you think is a bug, by all means, submit it! Send all that to <support@nikisoft.one>.
-
-## Contact Info
-The Hailo! page is currently not available, but you can PM @nipos on the Haiku Community (https://discuss.haiku-os.org) or BeOS & Haiku City (https://beos.retro-os.live) or send a email to <support@nikisoft.one>.
-
-Don't hesitate to send in suggestions, ideas... anything you think will be helpful. No, really! I love getting email from users... it makes me feel all warm and fuzzy. And sometimes I miss the most obvious ideas, so I need your input!
