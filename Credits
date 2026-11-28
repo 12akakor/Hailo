@@ -1,4 +1,4 @@
-BumbleBe Credits:
+Hailo! Credits:
 
 Main Development:
 Niklas Poslovski <ni.pos@yandex.com>
@@ -9,8 +9,8 @@ Greg Nichols <nicholsg@central.edu>
 Source contributions:
 Sean Heber, Justin Mierta, Peter Folk
 
-BumbleBe info and downloads at:
-https://codeberg.org/nikisoft/BumbleBe
+Hailo! info and downloads at:
+https://github.com/12akakor/Hailo
 
 Stolen code and classes:
 classSound - Sean Heber <sean@gimmick.org>
@@ -25,4 +25,6 @@ YLanguageClass - YNOP Talton <ynop@acm.org> - No longer used
 ... probably more that I have forgotten. I will add them as I find them.
 
 Special Thanks To:
-All the various BumbleBe users out there for, well, using it and providing feedback, Sean Heber and Justin Mierta for beta testing and providing some terribly useful source code, all of the BumbleBe users who have suggested features and sent bug reports, the swell folks on BeDevTalk, Adam Fritzler for much-needed protocol information, WinTECH software for giving me a great discount on some really nice packet sniffing software that probably doubled development speed, a bunch of nice and helpful users who I really don't have time to thank individually since I'm kind of in a hurry at this point, and God Almighty, without whom humanity would have been impossible, to say nothing of BumbleBe.   :-)
+All the various Hailo! users out there for, well, using it and providing feedback, Sean Heber and Justin Mierta for beta testing and providing some terribly useful source code, all of the Hailo! users who have suggested features and sent bug reports, the swell folks on BeDevTalk, Adam Fritzler for much-needed protocol information, WinTECH software for giving me a great discount on some really nice packet sniffing software that probably doubled development speed, a bunch of nice and helpful users who I really don't have time to thank individually since I'm kind of in a hurry at this point, and God Almighty, without whom humanity would have been impossible, to say nothing of Hailo.   :-)
+
+Hailo! is a RenkuOS port of BumbleBe by Niklas Poslovski (GNU GPL v3).
