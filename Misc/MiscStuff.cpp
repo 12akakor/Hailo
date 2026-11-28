@@ -20,7 +20,7 @@
 
 //-----------------------------------------------------
 
-#define HAILO_VERSION		"1.8.1"
+#define HAILO_VERSION		"2.0.0"
 
 // Base64 encoding table
 static char table64[]= "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";

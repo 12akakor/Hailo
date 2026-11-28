@@ -3,15 +3,15 @@ resource app_signature "application/x-vnd.Hailo";
 resource app_flags B_SINGLE_LAUNCH;
 
 resource app_version {
-	major  = 1,
-	middle = 8,
-	minor  = 1,
+	major  = 2,
+	middle = 0,
+	minor  = 0,
 
 	variety = B_APPV_BETA,
 	internal = 0,
 
 	short_info = "Retro-style instant messenger for RenkuOS/Haiku",
-	long_info = "1.8.1"
+	long_info = "2.0.0"
 };
 
 resource large_icon array {

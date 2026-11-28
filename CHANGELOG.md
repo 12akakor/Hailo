@@ -1,5 +1,13 @@
 # Changelog
 
+### What's new in version 2.0.0:
+- Rename and rebrand from BumbleBe to Hailo! for RenkuOS/Haiku.
+- Add Akakor to the About window with a link to the source, and add a GPLv3 modification notice.
+- Fix crashes from long chat messages, long HTML tags and attributes, long buddy names and bad login replies.
+- Fix group deletion, a buddy-list lock deadlock and chat windows that were not all closed on logout.
+- Write settings more safely: escape XML text, write to a temporary file first, keep edits when signing in again with the same name.
+- Cap chat history, delete about 600 lines of dead code, and fix the smaller issues listed above.
+
 ### What's new in version 1.8.1:
 - Implement text formatting toolbar in chat window.
 - Remove old "Style" menu for formatting text from chat window.
@@ -9,7 +17,7 @@
 - Fix creating preferences folder, a bug was introduced there with the rename.
 
 ### What's new in version 1.8.0:
-- **Rename and rebrand to Hailo.**
+- **Rename and rebrand to BumbleBe.**
 - No changes in functionality intended.
 
 ### What's new in version 1.7.1:
@@ -20,7 +28,7 @@
 - Show profile message and away message (if away) in the "Get User Info" window.
 - Open links only on left click, do nothing on right/middle click.
 - Switch to different color scheme as default if dark system colors are used.
-	- If you have used Hailo! before, the light default colors may have already been written to your configuration, so that you don't see a difference here.
+	- If you have used BumbleBe before, the light default colors may have already been written to your configuration, so that you don't see a difference here.
 - Fix some broken combinations of custom font face, size and color in the same message.
 - Add "Get a Screen Name" and "Forgot Password?" links, shown only if the default server is used.
 - Correctly load per-user settings and saved password when switching between accounts in the login window.
