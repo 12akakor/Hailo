@@ -169,7 +169,6 @@ void NetManager::BuddyOnline( SNAC_Object& snac ) {
 
 void NetManager::BuddyOffline( SNAC_Object& snac ) {
 
-	char name[DISPLAY_NAME_MAX];
 	BMessage* oldBuddy = new BMessage( HAILO_OFFGOING_BUDDY );
 	char len;
 
@@ -177,11 +176,14 @@ void NetManager::BuddyOffline( SNAC_Object& snac ) {
 	len = snac.data[0];
 	printf( "logoff name len: %d\n", int(len) );
 
-	snac.data << char(0);
-	strcpy( name, snac.data.c_ptr() + 1 );
-	printf( "offgoing name: %s\n", name );
+	if( len < 0 )
+		len = 0;
+	if( len > snac.data.length() - 1 )
+		len = snac.data.length() - 1;
+	BString name( snac.data.c_ptr() + 1, len );
+	printf( "offgoing name: %s\n", name.String() );
 
-	oldBuddy->AddString( "userid", name );
+	oldBuddy->AddString( "userid", name.String() );
 	PostAppMessage( oldBuddy );
 }
 
@@ -203,6 +205,8 @@ void NetManager::RequestPersonInfo( BMessage* msg ) {
 	rid.userid = User( msg->FindString("userid") );
 	rid.reqID = requestID++;
 	rid.type = RID_GET_INFO;
+	if( pendingRequests.Count() >= 20 )
+		pendingRequests.Delete( 0 );
 	pendingRequests.Add( rid );
 
 	// and send it!
@@ -227,6 +231,8 @@ void NetManager::RequestAwayInfo( BMessage* msg ) {
 	rid.userid = User( msg->FindString("userid") );
 	rid.reqID = requestID++;
 	rid.type = RID_GET_AWAY_MSG;
+	if( pendingRequests.Count() >= 20 )
+		pendingRequests.Delete( 0 );
 	pendingRequests.Add( rid );
 
 	// and send it!

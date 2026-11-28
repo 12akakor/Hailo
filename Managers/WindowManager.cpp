@@ -815,7 +815,7 @@ void WindowManager::CloseUserWindows( bool all ) {
 		}
 		window->PostMessage( clsMessage );
 		window->Unlock();
-		IMWindows.Delete(i);
+		IMWindows.Delete(i--);
 	}
 
 	lock.Unlock();

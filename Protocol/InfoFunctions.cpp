@@ -11,14 +11,14 @@
 // Send message function
 void NetManager::SendMessage( BMessage* msg ) {
 
-	char Message[2048];
+	BString Message;
 	SNAC_Object sendMsg;
 	bool isAutoResponse = msg->FindBool( "autorespond" );
 
 	// Wrap the message in some generic HTML (AOL style)
-	strcpy( Message, "<HTML><BODY BGCOLOR=\"#ffffff\">" );
-	strcat( Message, msg->FindString("message") );
-	strcat( Message, "</HTML>" );
+	Message = "<HTML><BODY BGCOLOR=\"#ffffff\">";
+	Message += msg->FindString("message");
+	Message += "</HTML>";
 	
 	// Make the SNAC object for the message
 	sendMsg.Update( 0x04, 0x06, 0x00, 0x00, requestID );
@@ -37,12 +37,12 @@ void NetManager::SendMessage( BMessage* msg ) {
 		sendMsg.data << ToWord(0x02);
 				 
 	// finish up with the packet
-	sendMsg.data << ToWord(strlen(Message) + 0x0D)					// msg len + 0x0D
+	sendMsg.data << ToWord(Message.Length() + 0x0D)					// msg len + 0x0D
 				 << char(0x05) << ToWord(0x0100)
 				 << ToWord(0x0101) << ToWord(0x0101)
-				 << ToWord(strlen(Message) + 0x04)					// msg len + 0x04
+				 << ToWord(Message.Length() + 0x04)					// msg len + 0x04
 				 << ToWord(0x00) << ToWord(0x00)
-				 << Message;
+				 << Message.String();
 				 
 	// log it, so we know what happened in case the message never gets there
 	LogMessageReqID( BString((char*)msg->FindString("send_to")), RID_SEND_MESSAGE );
@@ -132,7 +132,7 @@ void NetManager::SearchByEmail( BMessage* msg ) {
 void NetManager::ReceiveSearchResults( SNAC_Object& snac ) {
 
 	DataContainer name;
-	char actualName[50];	
+	
 	unsigned short length;
 	BMessage* sndMessage;
 	short i = 0;
@@ -153,15 +153,14 @@ void NetManager::ReceiveSearchResults( SNAC_Object& snac ) {
 		
 		// get the screen name itself
 		name = snac.data.getrange( i, length );
-		strncpy( actualName, name.c_ptr(), length );
-		actualName[length] = '\0';
+		BString actualName( name.c_ptr(), name.length() );
 		i += length;
 		
 		printf( "SR---> SN name: %s\n", name.c_ptr() );
 		
 		// send a message with this match
 		sndMessage = new BMessage( HAILO_EMAIL_SEARCH_RESULTS );
-		sndMessage->AddString( "userid", actualName );
+		sndMessage->AddString( "userid", actualName.String() );
 		PostAppMessage( sndMessage );
 	}
 }
@@ -261,43 +260,7 @@ void NetManager::SetAwayStatus( BMessage* msg ) {
 
 short NetManager::TackOnCapabilityStuff( DataContainer& data ) {
 
-	//int caps = CAPS_CHAT | CAPS_GETFILE | CAPS_SENDFILE;
-	int caps = 0;
-	int offset = 0;
-
-	// tack on all the required capabilities info
-	if( caps & CAPS_BUDDYICON ) {
-		data << DataContainer( OSCARCaps[0], sizeof(OSCARCaps[0]) );
-		offset += sizeof(OSCARCaps[0]);
-		printf( "tacking on cap: CAPS_BUDDYICON\n" );
-	}
-	if( caps & CAPS_VOICE ) {
-		data << DataContainer( OSCARCaps[1], sizeof(OSCARCaps[1]) );
-		offset += sizeof(OSCARCaps[1]);
-		printf( "tacking on cap: CAPS_VOICE\n" );
-	}
-	if( caps & CAPS_IMIMAGE ) {
-		data << DataContainer( OSCARCaps[2], sizeof(OSCARCaps[2]) );
-		offset += sizeof(OSCARCaps[2]);
-		printf( "tacking on cap: CAPS_IMIMAGE\n" );
-	}
-	if( caps & CAPS_CHAT ) {
-		data << DataContainer( OSCARCaps[3], sizeof(OSCARCaps[3]) );
-		offset += sizeof(OSCARCaps[3]);
-		printf( "tacking on cap: CAPS_CHAT\n" );
-	}
-	if( caps & CAPS_GETFILE ) {
-		data << DataContainer( OSCARCaps[4], sizeof(OSCARCaps[4]) );
-		offset += sizeof(OSCARCaps[4]);
-		printf( "tacking on cap: CAPS_GETFILE\n" );
-	}
-	if( caps & CAPS_SENDFILE ) {
-		data << DataContainer( OSCARCaps[5], sizeof(OSCARCaps[5]) );
-		offset += sizeof(OSCARCaps[5]);
-		printf( "tacking on cap: CAPS_SENDFILE\n" );
-	}
-
-	return offset;
+	return 0;
 }
 
 //-----------------------------------------------------
@@ -484,7 +447,7 @@ void NetManager::SendWarning( BMessage* msg ) {
 	char message[100];
 	sprintf( message, "Warning: %s  [mode=%s]\n", msg->FindString("userid"),
 			 msg->FindBool("anonymous") ? "anonymous" : "normal" );
-	printf( message );
+	printf( "%s", message );
 	
 	// Make the SNAC object for the warning
 	sendMsg.Update( 0x04, 0x08, 0x00, 0x00, requestID );

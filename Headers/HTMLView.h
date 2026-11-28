@@ -47,14 +47,7 @@ class HTMLView : public BTextView {
 		char* GetFormattedMessage();
 		char* GetRawTextMessage();
 		bool IsEmpty() { return (TextLength() == 0); };
-		int HexcharToInt( char );
 		char ReverseConvertFontSize(int);
-		void ParseHTMLStatement( char* );
-		void HandleHTMLTag( char* );
-		bool FirstWordMatch( char*, const char* );
-		void DoFontTagAttributes( char* );
-		void DoLinkAttributes( char* );
-		bool GetTagAttribute( char*, char*, char* );
 		BFont GetBaseFont() { return baseFont; };
 		
 		void SetBeingDragged( bool );

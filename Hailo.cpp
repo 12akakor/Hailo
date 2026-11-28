@@ -54,94 +54,6 @@ HailoApplication::HailoApplication()
 	// create the signon window and show it
 	windows->OpenSignOnWindow();
 
-	/*
-	client->SetUser( "Fentible42" );
-	windows->OpenBuddyList();
-	BMessage* punk = new BMessage();
-	punk->AddInt32( "wtype", SW_PREFERENCES );
-	windows->OpenSingleWindow( punk, 0 );
-	*/
-
-	/*
-	user->SetUser( "MegaPiffle" );
-	BRect rect(0,0,330,286);
-	rect.OffsetBy( 100, 100 );
-	InfoWindow* ret = new InfoWindow( rect, "MtDew42" );
-	ret->Show();
-
-	snooze( 1000000 );
-	BMessage* normal = new BMessage(HAILO_UPDATE_INFO);
-	normal->AddString( "userid", "MtDEW42" );
-	normal->AddString( "profile", "<html><body bgcolor=\"#66FF66\">This <b>is</b> a <i>profile@profile.com</i></body></html>" );
-	normal->AddInt32( "idletime", 1023 );
-	normal->AddString( "userclass", "Internet" );
-	normal->AddBool( "away", false );
-	ret->PostMessage( normal );
-
-	snooze( 1000000 );
-	normal = new BMessage(HAILO_UPDATE_AWAY_INFO);
-	normal->AddString( "userid", "MtDEW42" );
-	normal->AddString( "away_message", "<html><body bgcolor=\"#FF0000\"><font color=\"#FFFFFF\">Hello, %n, This <b>is</b> an www.away.com message.<br>time: %t<br>date: %d</font></body></html>" );
-	ret->PostMessage( normal );
-	*/
-
-	// Fake Incoming Message...
-	/*
-	client->SetUser( "Fentible42" );
-	windows->OpenBuddyList();
-	BMessage* msgRecv = new BMessage(HAILO_INCOMING_IM);
-	msgRecv->AddString( "userid", "Fragorama" );
-	msgRecv->AddInt32( "wtype", 1 );
-	msgRecv->AddInt32( "idletime", 0 );
-	//msgRecv.AddString( "message", "<font color=\"#BB00BB\" size=5>Test!<br>Test!<br>Test!<br>Test!<br>Test!<br>Test!<br>Test!<br>Test!<br>Test!<br>Test!<br>Test!<br>Test!<br>Test!<br>Test!</font>" );
-	//msgRecv.AddString( "message", "Embedding a <a href=\"http://www.yahoo.com\">Link</a><a href=\"http://www.amazon.com\"> in the text</a>... <a href=\"http://www.puddle.org\">oh yeah!</a>" );
-	//msgRecv.AddString( "message", "This<b>is<i>a</i>test</b>of the most importance!" );
-	//msgRecv->AddString( "message", "Hey, have you taken a look at <a href=\"http://www.bebits.com/\">BeBits</a> lately? It's <i>really</i> cool!" );
-	//msgRecv->AddString( "message", "this is a test of random stuff" );
-	msgRecv->AddString( "message", "<HTML><BODY BGCOLOR=\"#ffffff\"><FONT>sdfds <B></FONT><FONT>sdfdsfs </B></FONT><FONT>sdfsdfs <I></FONT><FONT>sdfsdf <B></FONT><FONT>sdfsdf </B></FONT><FONT>sdfdsf </I></FONT><FONT>sdfsdf </FONT></BODY></HTML>" );
-	msgRecv->AddBool("autorespond", true );
-	msgRecv->AddInt32( "warninglevel", 0 );
-	windows->ForwardIncomingMessage( msgRecv );
-//	msgRecv = new BMessage(HAILO_OFFGOING_BUDDY);
-//	msgRecv->AddString( "userid", "Fragorama" );
-//	msgRecv->AddInt32( "wtype", USER_MESSAGE_TYPE );
-//	windows->ForwardIncomingMessage( msgRecv );
-	*/
-
-
-	//Fake Oncoming Buddies...
-	/*
-	client->SetUser( "WormNazi" );
-	client->SetLoggedIn( true );
-	//user->ReadUserFile();
-	windows->OpenBuddyList();
-	BMessage* msgRecv;
-	msgRecv = new BMessage(HAILO_ONCOMING_BUDDY);
-	msgRecv->AddString( "userid", "MtDew42" );
-	msgRecv->AddInt32( "idletime", 0 );
-	msgRecv->AddInt32( "warninglevel", 25 );
-	PostAppMessage( msgRecv );
-	msgRecv = new BMessage(HAILO_ONCOMING_BUDDY);
-	msgRecv->AddString( "userid", "CrzdCowboy" );
-	msgRecv->AddInt32( "idletime", 30 );
-	msgRecv->AddInt32( "warninglevel", 0 );
-	msgRecv->AddBool( "away", true );
-	PostAppMessage( msgRecv );
-	msgRecv = new BMessage(HAILO_ONCOMING_BUDDY);
-	msgRecv->AddString( "userid", "i am zeph" );
-	msgRecv->AddInt32( "idletime", 0 );
-	msgRecv->AddInt32( "warninglevel", 0 );
-	PostAppMessage( msgRecv );
-	msgRecv = new BMessage(HAILO_ONCOMING_BUDDY);
-	msgRecv->AddString( "userid", "WormNazi" );
-	msgRecv->AddInt32( "idletime", 0 );
-	msgRecv->AddInt32( "warninglevel", 0 );
-	PostAppMessage( msgRecv );
-	msgRecv = new BMessage(HAILO_ONCOMING_BUDDY);
-	msgRecv->AddString( "userid", "Squaaack" );
-	msgRecv->AddInt32( "idletime", 0 );
-	msgRecv->AddInt32( "warninglevel", 0 );
-	*/
 }
 
 //-----------------------------------------------------
@@ -179,6 +91,7 @@ void HailoApplication::MessageReceived( BMessage* message )
 
 		case HAILO_BUDDY_STATUS_CHANGE:
 			windows->ForwardIncomingMessage( message );
+			break;
 		case HAILO_LOAD_AWAY_MENU:
 			windows->SendBuddyListMessage( message );
 			break;
@@ -255,22 +168,6 @@ void HailoApplication::MessageReceived( BMessage* message )
 			windows->ToggleHidden(false);
 			break;
 
-/*
-		case HAILO_TOGGLE_HIDDEN: {
-			static int thingy = 0;
-			thingy++;
-			if( !(thingy % 2) ) {
-				BMessage* msg = new BMessage(HAILO_OFFGOING_BUDDY);
-				msg->AddString( "userid", "MtDew42" );
-				PostAppMessage(msg);
-			} else {
-				BMessage* msg = new BMessage(HAILO_ONCOMING_BUDDY);
-				msg->AddString( "userid", "MtDew42" );
-				PostAppMessage(msg);
-			}
-			break;
-		}
-*/
 
 		case HAILO_SIGN_ON_SUCCESSFUL:
 			client->SetLoggedIn( true );
@@ -360,7 +257,7 @@ void HailoApplication::DoHailoStartupStuff()
 	// sounds, baby, yeah!
 	char** soundPaths;
 	size_t soundPathCount;
-	find_paths(B_FIND_PATH_SOUNDS_DIRECTORY, "Hailo!", &soundPaths, &soundPathCount);
+	find_paths(B_FIND_PATH_SOUNDS_DIRECTORY, "Hailo", &soundPaths, &soundPathCount);
 
 	sounds = new classSoundMaster;
 	sounds->AddSound(soundPaths, soundPathCount, WS_ENTER, "Enter", "Enter", false);
@@ -445,13 +342,6 @@ void HailoApplication::Logout() {
 
 	BMessage* disMessage;
 
-	// close some of the windows, anyway...
-//	windows->CloseSingleWindows();
-
-	// close the buddy list and open the signon window
-//	disMessage = new BMessage(B_QUIT_REQUESTED);
-//	disMessage->AddBool("dontkill", true);
-//	windows->SendBuddyListMessage( disMessage );
 
 
 	// cleanup all those silly open windows

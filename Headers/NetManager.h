@@ -80,7 +80,6 @@ class NetManager : public NetworkManager {
 		void SendLoginData();
 		void ParseLoginResponse( DataContainer data );
 		void ParseMyUserInfoPacket( DataContainer data );
-		DataContainer EncryptPassword( BString password );
 		void SendBOSRequest();
 		void ReceiveBOSResponse();
 		void NowOnline();

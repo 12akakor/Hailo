@@ -32,6 +32,7 @@ void ClientManager::SetUser(User user) {
 	// same actual screen name? We're probably re-logging in or something
 	if( currentUser == user ) {
 		currentUser = user;
+		prefs->WriteUserFile( currentUser );
 		Clear(false);
 	}
 
@@ -159,9 +160,9 @@ void ClientManager::ReplaceTagVars( BString& origMsg ) {
 	strftime( theDate, 50, "%b %e, %Y", localtime(&now) );
 
 	// handle the "variables" in OSCAR away messages...
-	origMsg.ReplaceAll( "%n", (char*)currentUser.UserString() );
 	origMsg.ReplaceAll( "%t", theTime );
 	origMsg.ReplaceAll( "%d", theDate );
+	origMsg.ReplaceAll( "%n", (char*)currentUser.UserString() );
 }
 
 //-----------------------------------------------------
@@ -217,12 +218,12 @@ void ClientManager::Idle() {
 
 void ClientManager::NotIdle() {
 
-	// if we're not officially idle, nothing to do
-	if( idleTimer < 10 )
-		return;
-	
-	// get un-idle
+	// reset the timer on any activity, even before the idle threshold
+	bool wasIdle = ( idleTimer >= 10 );
 	idleTimer = 0;
+	if( !wasIdle )
+		return;
+
 	net->PostMessage( new BMessage( HAILO_NOW_ACTIVE ) );
 }
 		

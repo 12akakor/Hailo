@@ -105,7 +105,8 @@ void HTMLParser::Parse( char* text, bool full ) {
 				if( *p == '<' )
 					break;
 
-				tag[catpos++] = *p;
+				if( catpos < 1023 )
+					tag[catpos++] = *p;
 				++p;
 			}
 
@@ -118,6 +119,7 @@ void HTMLParser::Parse( char* text, bool full ) {
 				out[ (int)(p - last) ] = '\0';
 				offset += (int)(p - last);
 				HandleFinalTextChunk( out );
+				last = p;
 				if( *p == '<' )
 					--p;
 				else
@@ -349,7 +351,7 @@ void HTMLParser::DoBodyTagAttributes( char* tag, unsigned offset ) {
 	char value[1024];
 
 	// Loop through, getting all the attibutes, and process them
-	bool more = GetTagAttribute( tag, attrib, value );
+	bool more = GetTagAttribute( tag, attrib, value, sizeof(attrib), sizeof(value) );
 	while( more ) {
 
 		// starts with 'b' (probably bgcolor)
@@ -358,7 +360,7 @@ void HTMLParser::DoBodyTagAttributes( char* tag, unsigned offset ) {
 
 				// must be in the form #xxxxxx... no color constants supported yet
 				if( strlen(value) != 7 || value[0] != '#' ) {
-					more = GetTagAttribute( NULL, attrib, value );
+					more = GetTagAttribute( NULL, attrib, value, sizeof(attrib), sizeof(value) );
 					continue;
 				}
 				backgroundColor.SetR( 16*HexcharToInt(value[1]) + HexcharToInt(value[2]) );
@@ -367,7 +369,7 @@ void HTMLParser::DoBodyTagAttributes( char* tag, unsigned offset ) {
 			}
 		}
 
-		more = GetTagAttribute( NULL, attrib, value );
+		more = GetTagAttribute( NULL, attrib, value, sizeof(attrib), sizeof(value) );
 	}
 }
 
@@ -384,7 +386,7 @@ void HTMLParser::DoFontTagAttributes( char* tag, unsigned offset ) {
 	savedInfo.MakeFontBackup( insertstyle );
 
 	// Loop through, getting all the attibutes, and process them
-	bool more = GetTagAttribute( tag, attrib, value );
+	bool more = GetTagAttribute( tag, attrib, value, sizeof(attrib), sizeof(value) );
 	while( more ) {
 
 		// starts with 's' (probably size)
@@ -416,7 +418,7 @@ void HTMLParser::DoFontTagAttributes( char* tag, unsigned offset ) {
 
 				// must be in the form #xxxxxx... no color constants supported yet
 				if( strlen(value) != 7 || value[0] != '#' ) {
-					more = GetTagAttribute( NULL, attrib, value );
+					more = GetTagAttribute( NULL, attrib, value, sizeof(attrib), sizeof(value) );
 					continue;
 				}
 				gColor font_Color;
@@ -436,7 +438,7 @@ void HTMLParser::DoFontTagAttributes( char* tag, unsigned offset ) {
 			}
 		}
 
-		more = GetTagAttribute( NULL, attrib, value );
+		more = GetTagAttribute( NULL, attrib, value, sizeof(attrib), sizeof(value) );
 	}
 
 	// if the styles have changed at all, push the old style onto the stack
@@ -452,7 +454,7 @@ void HTMLParser::DoLinkAttributes( char* tag, unsigned offset ) {
 	char value[1024];		// the URL might get a bit lengthy though...
 
 	// Loop through, getting all the attibutes, and process them
-	bool more = GetTagAttribute( tag, attrib, value );
+	bool more = GetTagAttribute( tag, attrib, value, sizeof(attrib), sizeof(value) );
 	while( more ) {
 
 		// starts with 'h' (probably href)
@@ -464,13 +466,13 @@ void HTMLParser::DoLinkAttributes( char* tag, unsigned offset ) {
 			}
 		}
 
-		more = GetTagAttribute( NULL, attrib, value );
+		more = GetTagAttribute( NULL, attrib, value, sizeof(attrib), sizeof(value) );
 	}
 }
 
 //-----------------------------------------------------
 
-bool HTMLParser::GetTagAttribute( char* tag, char* attrib, char* value ) {
+bool HTMLParser::GetTagAttribute( char* tag, char* attrib, char* value, int attribSize, int valueSize ) {
 
 	static char* p = NULL;
 	int count;
@@ -493,7 +495,8 @@ bool HTMLParser::GetTagAttribute( char* tag, char* attrib, char* value ) {
 	// read the attribute name
 	attrib[count = 0] = *(p++);		// count = 0, first char into attrib
 	while( *p && isalnum(*p) ) {
-		attrib[++count] = *p;
+		if( count < attribSize - 2 )
+			attrib[++count] = *p;
 		++p;
 	}
 	attrib[++count] = '\0';
@@ -523,7 +526,8 @@ bool HTMLParser::GetTagAttribute( char* tag, char* attrib, char* value ) {
 		if( isprint(*p) && !isspace(*p) && *p != '"' ) {
 			value[count = 0] = *(p++);		// count = 0, first char into attrib
 			while( *p && isprint(*p) && !isspace(*p) ) {
-				value[++count] = *p;
+				if( count < valueSize - 2 )
+					value[++count] = *p;
 				++p;
 			}
 			value[++count] = '\0';
@@ -536,7 +540,8 @@ bool HTMLParser::GetTagAttribute( char* tag, char* attrib, char* value ) {
 			value[count = 0] = *(p++);		// count = 0, first char into attrib
 
 			while( *p && *p != '"' ) {		// seek to the ending quote
-				value[++count] = *p;
+				if( count < valueSize - 2 )
+					value[++count] = *p;
 				++p;
 			}
 			value[++count] = '\0';

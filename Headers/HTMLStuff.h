@@ -22,7 +22,7 @@ class HTMLParser {
 		void DoBodyTagAttributes( char* tag, unsigned offset );
 		void DoFontTagAttributes( char* tag, unsigned offset );
 		void DoLinkAttributes( char* tag, unsigned offset );
-		bool GetTagAttribute( char* tag, char* attrib, char* value );
+		bool GetTagAttribute( char* tag, char* attrib, char* value, int attribSize, int valueSize );
 		bool FirstWordMatch( char* sentence, const char* word );
 		void HandleFinalTextChunk( const char* chunk );
 		void ResetFontToBase( unsigned offset );

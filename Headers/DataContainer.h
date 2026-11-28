@@ -24,7 +24,7 @@ struct refdat
     refdat (short length, short size, unsigned short flgs =0)
         : _length(length), _size(size), _refs(1)
         { dataptr = NULL; }
-    ~refdat (void) { delete dataptr; }
+    ~refdat (void) { delete[] dataptr; }
 	//void * operator new(unsigned sz, short allocsz);
     char * ptr (void)
     {

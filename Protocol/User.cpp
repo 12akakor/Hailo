@@ -207,33 +207,6 @@ bool User::ExactCompare( const User& id ) {
 	return false;
 }
 	
-//-----------------------------------------------------
-		
-bool User::IsValid() {
-
-	BString tempName = userName;
-
-	// strip out all the spaces and make sure it's not too long
-	tempName.RemoveSet(" ");
-	if( tempName.Length() > MAX_SCREEN_NAME_SIZE )
-		return false;
-		
-	// does it begin with a letter?
-	if( !isalpha(tempName[0]) )
-		return false;
-		
-	// remove all alphabetic and numberic characters... if there
-	// is anything left, then it's not valid
-	tempName.RemoveSet( "abcdefghijklmnopqrstuvwxyz" );
-	tempName.RemoveSet( "ABCDEFGHIJKLMNOPQRSTUVWXYZ" );
-	tempName.RemoveSet( "0123456789" );
-	if( tempName.Length() )
-		return false;
-		
-	return false;
-}
-
-//-----------------------------------------------------
 
 bool User::IsEmpty() {
 

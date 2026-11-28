@@ -33,7 +33,7 @@ Login	LoginBox		Iniciar sesión
 Anonymous	InfoFunctions		Anónimo
 days	MiscStuff		días
 OK	AboutBox		OK
-%USER went offline at %TIME	ChatWindow		%USUARIO se desconectó en %TIME
+%USER went offline at %TIME	ChatWindow		%USER se desconectó en %TIME
 No Away Messages Defined	BuddyList		No hay mensajes de ausencia definidos
 Sending rate request	Login		Solicitud de tarifa de envío
 Get Info	BuddyList		Obtener información
@@ -70,7 +70,7 @@ Cancel	BuddyListEditor		Cancelar
 hour	MiscStuff		hora
 Inserts a tab character	PrefsWindow		Inserta un carácter de tabulación
 Add	BlockListEditor		Agregar
-%USER is no longer away at %TIME	ChatWindow		%USUARIO ya no está ausente en %TIME
+%USER is no longer away at %TIME	ChatWindow		%USER ya no está ausente en %TIME
 Play sound effects	PrefsWindow		Reproducir efectos de sonido
 Edit Away Messages	BuddyList		Editar mensajes de ausencia
 %USER has been removed from your block list. This user will now be able to tell when you are online, and will be able to communicate normally with you.	ChatWindow		%USER ha sido eliminado de su lista de bloqueo. Este usuario ahora podrá saber cuándo está en línea y podrá comunicarse normalmente con usted.
@@ -140,7 +140,7 @@ Remove	BlockListEditor		Eliminar
 Cancel	LoginBox		Cancelar
 IM Windows	PrefsWindow		Ventanas de mensajería instantánea
 %USER has been added to your block list. This user will no longer be able to tell when you are online, and won't be able to communicate with you.	ChatWindow		%USER ha sido agregado a su lista de bloqueo. Este usuario ya no podrá saber cuándo estás en línea y no podrá comunicarse contigo.
-%USER went away at %TIME	ChatWindow		%USUARIO desapareció en %TIEMPO
+%USER went away at %TIME	ChatWindow		%USER desapareció en %TIME
 Login Automatically	LoginBox		Iniciar Sesión Automáticamente
 Warn	ChatWindow		Advertir
 You have changed the name or the contents of this message. Do you want to save it or ignore the changes that you made?	AwayEditor		Has cambiado el nombre o el contenido de este mensaje. ¿Desea guardarlo o ignorar los cambios que realizó?
@@ -186,7 +186,7 @@ Please give this message a name.	AwayEditor		Por favor, asigne un nombre a este 
 Would you like to send this user a normal warning or an anonymous warning? (You will be identified as the sender with a normal warning, but anonymous warnings are less severe.)	ChatWindow		¿Le gustaría enviar a este usuario una advertencia normal o una advertencia anónima? (Se le identificará como el remitente con una advertencia normal, pero las advertencias anónimas son menos severas).
 Sending buddy list	Login		Enviando lista de amigos
 You have been disconnected because someone else has logged on using your screen name.	InfoFunctions		Se ha desconectado porque otra persona ha iniciado sesión con su nombre de usuario.
-%USER came online at %TIME	ChatWindow		%USUARIO se conectó en %TIEMPO
+%USER came online at %TIME	ChatWindow		%USER se conectó en %TIME
 Could not connect to the server.	NetManager		No se pudo conectar con el servidor.
 Show in all workspaces (default)	PrefsWindow		Mostrar en todos los espacios de trabajo (predeterminado)
 SOCKS5	PrefsWindow		CALCETINES5

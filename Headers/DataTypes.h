@@ -37,7 +37,6 @@ class SNAC_Object {
 		unsigned short GetRequestID() { return req_id; };
 
 		// for debugging
-		void Dump();
 		
 
 		// These should probably be private, but for ease of use they're gonna stay public

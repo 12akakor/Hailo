@@ -48,6 +48,7 @@ void PreferencesManager::Clear( bool global ) {
 
 	// clear lots of stuff out
 	profile = "";
+	customAwayMessage = "";
 	awayMessages.Clear();
 	prefBool.Clear();
 	prefInt.Clear();
@@ -159,7 +160,9 @@ void PreferencesManager::SetCustomAwayMessage( BString cam ) {
 
 void PreferencesManager::WriteAwayMessages( FILE* ptr ) {
 
-	BString temp, temp2;
+	BString temp, temp2, safeCustom( customAwayMessage );
+	EntitizeCDataString( safeCustom );
+	fprintf( ptr, "	<customawaymessage><![CDATA[%s]]></customawaymessage>\n", safeCustom.String() );
 	awayStruct aw;
 	bool kg;
 
@@ -182,8 +185,6 @@ void PreferencesManager::WriteAwayMessages( FILE* ptr ) {
 	}
 	fprintf( ptr, "	</awaymessages>\n" );
 
-	fprintf( ptr, "	<customawaymessage><![CDATA[%s]]></customawaymessage>\n",
-			 customAwayMessage.String() );
 }
 
 //-----------------------------------------------------
@@ -205,12 +206,16 @@ void PreferencesManager::WriteBuddyList( FILE* ptr ) {
 		users->GetGroupSSIInfo(group, gid);
 
 		// write out a group
-		fprintf( ptr, "		<group name=\"%s\" groupid=\"%d\">\n", group.String(), gid );
+		BString safeGroup( group );
+		EntitizeNormalString( safeGroup );
+		fprintf( ptr, "		<group name=\"%s\" groupid=\"%d\">\n", safeGroup.String(), gid );
 		printf("group %s\t%d\n", group.String(), gid);
 		// go through each buddy in the group
 		kg2 = users->GetGroupBuddies(user, group, true);
 		while(kg2) {
-			fprintf( ptr, "			<buddy name=\"%s\" userid=\"%d\" groupid=\"%d\"", user.UserString(), user.SSIUserID(), user.SSIGroupID() );
+			BString safeUser( user.UserString() );
+			EntitizeNormalString( safeUser );
+			fprintf( ptr, "			<buddy name=\"%s\" userid=\"%d\" groupid=\"%d\"", safeUser.String(), user.SSIUserID(), user.SSIGroupID() );
 			if( (enc = users->GetBuddyEncoding(user)) != DEFAULT_ENCODING_CONSTANT )
 				fprintf( ptr, " encoding=\"%" B_PRIu32 "\"", enc );
 			fprintf( ptr, "></buddy>\n" );
@@ -251,9 +256,11 @@ void PreferencesManager::WritePrefs( FILE* ptr ) {
 
 	// print out the strings
 	for( unsigned i = 0; i < prefString.Count(); ++i ) {
+		BString safeName( prefString[i].name ), safeVal( prefString[i].val );
+		EntitizeNormalString( safeName );
+		EntitizeNormalString( safeVal );
 		fprintf( ptr, "		<option type=\"string\" name=\"%s\" value=\"%s\"/>\n",
-					prefString[i].name.String(),
-					prefString[i].val.Length() ? prefString[i].val.String() : "" );
+					safeName.String(), safeVal.String() );
 	}
 
 	fprintf( ptr, "	</config>\n" );
@@ -271,7 +278,10 @@ void PreferencesManager::WriteUserFile( User user ) {
 	if(isDebug)
 		fName = fName.Append(".temp");
 	//Say( fName );
-	FILE* ptr = fopen( fName.String(), "w" );
+	BString tmpName = fName;
+	tmpName += ".temp";
+	FILE* ptr = fopen( tmpName.String(), "w" );
+	if( !ptr ) { lock.Unlock(); return; }
 
 	// print out some comments and stuff
 	fprintf( ptr, "<!-- Hailo! XML user file for %s -->\n\n", user.UserString() );
@@ -295,6 +305,7 @@ void PreferencesManager::WriteUserFile( User user ) {
 	// now the closing tag
 	fprintf( ptr, "</hailo>\n" );
 	fclose(ptr);
+	rename( tmpName.String(), fName.String() );
 	lock.Unlock();
 }
 
@@ -723,10 +734,13 @@ void PreferencesManager::WritePreLoginData( FILE* ptr ) {
 
 	kg = preLogins.First(pl);
 	while( kg ) {
-		fprintf( ptr, "		<userdata name=\"%s\">\n", pl.name.UserString() );
+		BString safeName( pl.name.UserString() ), safePass( pl.password );
+		EntitizeNormalString( safeName );
+		EntitizeNormalString( safePass );
+		fprintf( ptr, "		<userdata name=\"%s\">\n", safeName.String() );
 		if( pl.savePassword ) {
 			fprintf( ptr, "			<savepassword/>\n" );
-			fprintf( ptr, "			<password value=\"%s\"/>\n", pl.password.String() );
+			fprintf( ptr, "			<password value=\"%s\"/>\n", safePass.String() );
 		}
 		if( pl.autoLogin )
 			fprintf( ptr, "			<autologin/>\n" );
@@ -777,9 +791,11 @@ void PreferencesManager::WriteGlobalFile() {
 
 	// print out the strings
 	for( unsigned i = 0; i < gPrefString.Count(); ++i ) {
+		BString safeName( gPrefString[i].name ), safeVal( gPrefString[i].val );
+		EntitizeNormalString( safeName );
+		EntitizeNormalString( safeVal );
 		fprintf( ptr, "		<option type=\"string\" name=\"%s\" value=\"%s\"/>\n",
-					gPrefString[i].name.String(),
-					gPrefString[i].val.Length() ? gPrefString[i].val.String() : "" );
+					safeName.String(), safeVal.String() );
 	}
 
 	fprintf( ptr, "	</config>\n" );

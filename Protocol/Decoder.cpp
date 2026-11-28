@@ -145,7 +145,10 @@ void NetManager::DecodeMD5LoginSNAC (SNAC_Object & snac)
 			break;
 		case 0x07:
 			len = GetWord(snac.data, 0);
-			// aieee!
+			if( len <= 0 || len > snac.data.length() - 2 ) {
+				printf( "bad auth key length %d\n", len );
+				return;
+			}
 			key = new char[len];
 			memcpy(key, snac.data.getrange(2, len).c_ptr(), len);
 

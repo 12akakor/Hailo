@@ -220,28 +220,6 @@ void NetManager::SendLoginData() {
 	LoginStep(B_TRANSLATE("Sending authorization data"));
 }
 
-//-----------------------------------------------------
-
-DataContainer NetManager::EncryptPassword( BString password )
-{
-	unsigned char encoding_table[] = {
-		0xf3, 0xb3, 0x6c, 0x99,
-		0x95, 0x3f, 0xac, 0xb6,
-		0xc5, 0xfa, 0x6b, 0x63,
-		0x69, 0x6c, 0xc3, 0x9f
-	};
-
-	DataContainer encoded;
-	int32 i;
-
-	// encode the password
-	for( i = 0; i < password.Length(); i++ )
-		encoded << (unsigned char)( password[i] ^ encoding_table[i] );
-
-	return encoded;
-}
-
-//-----------------------------------------------------
 
 void NetManager::ParseLoginResponse( DataContainer data ) {
 

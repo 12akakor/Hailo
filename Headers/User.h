@@ -22,7 +22,6 @@ class User {
 		
 		bool IsEmpty();
 		bool ExactCompare( const User& );
-		bool IsValid();
 		void SetUsername( BString );
 		BString Username();
 		const char* UserString();

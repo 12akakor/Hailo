@@ -223,9 +223,10 @@ void ImporterWindow::SetupConfView( entry_ref ref, int type ) {
 	frame.OffsetTo( lt.x + 20, lt.y + 40 );
 
 	if( confWin ) {
-		confWin->Activate();
+		confWin->PostMessage( B_QUIT_REQUESTED );
+		confWin = NULL;
 	}
-	else {
+	{
 		confWin = new ImporterConfirmWindow( frame, this, ref, type );
 		confWin->MoveOnScreen(B_MOVE_IF_PARTIALLY_OFFSCREEN);
 		confWin->Show();
@@ -380,18 +381,21 @@ void ImporterConfirmWindow::Save()
 {
 	BString igroup;
 	person* temp;
-	while( thelist != NULL )
+	group* iter = thelist;
+	while( iter != NULL )
 	{
-		igroup = BString(thelist->name);
+		igroup = BString(iter->name);
 		users->AddGroup( igroup );
-		temp = thelist->scrnname;
+		temp = iter->scrnname;
 		while( temp != NULL )
 		{
 			users->AddBuddy( User(temp->name), igroup, false );
 			temp = temp->next;
 		}
-		thelist = thelist->next;
+		iter = iter->next;
 	}
+	NukeList( thelist );
+	thelist = NULL;
 }
 
 //-----------------------------------------------------

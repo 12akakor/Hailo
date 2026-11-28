@@ -487,7 +487,7 @@ void LoginView::MakeUserList() {
 void LoginView::AdjustPreLoginSettings() {
 
 	// can't do much in terms of autologging or whatever without a password
-	if(BString(Password->Text()).Length() == 0) {
+	if(BString(Password->Text()).Length() == 0 || BString(ScreenName->Text()).Length() == 0) {
 		if( SavePassword->IsEnabled() ) {
 			SavePassword->SetEnabled(false);
 			SignOnButton->SetEnabled(false);

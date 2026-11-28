@@ -762,6 +762,8 @@ void ChatWindow::ProcessIncomingIM( BMessage* incomingIM )
 	addRec.time = now;
 	addRec.wasFromOutside = true;
 	addRec.wasAuto = wasAutoResponse;
+	if( chatRecords.Count() >= 1000 )
+		chatRecords.Delete( 0 );
 	chatRecords.Add( addRec );
 
 	// grab the warning level out of the message
@@ -943,6 +945,8 @@ void ChatWindow::AddMyStatement( BString statement )
 	addRec.time = now;
 	addRec.wasFromOutside = false;
 	addRec.wasAuto = false;
+	if( chatRecords.Count() >= 1000 )
+		chatRecords.Delete( 0 );
 	chatRecords.Add(addRec);
 
 	// Let AddStatementThingy do most of the real work
@@ -1124,7 +1128,7 @@ void ChatWindow::SaveTranscript( BMessage* saveMsg ) {
 			}
 
 			// print out the message
-			fprintf( out, parse.ParsedString() );
+			fputs( parse.ParsedString(), out );
 		}
 
 		// next chat record thing
@@ -1284,6 +1288,8 @@ void ChatWindow::DoAutoRespond()
 	addRec.time = now;
 	addRec.wasFromOutside = false;
 	addRec.wasAuto = true;
+	if( chatRecords.Count() >= 1000 )
+		chatRecords.Delete( 0 );
 	chatRecords.Add( addRec );
 
 	// convert it to whatever encoding we're using

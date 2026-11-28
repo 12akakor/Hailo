@@ -140,7 +140,7 @@ Remove	BlockListEditor		Sil
 Cancel	LoginBox		İptal
 IM Windows	PrefsWindow		IM-Penceresi
 %USER has been added to your block list. This user will no longer be able to tell when you are online, and won't be able to communicate with you.	ChatWindow		%USER bloke listenize eklendi. Kullanıcı sizinle ne Chat yapabilir, ne de Online olduğunuzu görebilir.
-%USER went away at %TIME	ChatWindow		%USER %'in boş kalma vakti: TIME
+%USER went away at %TIME	ChatWindow		%USER %'in boş kalma vakti: %TIME
 Login Automatically	LoginBox		Otomatik Giriş
 Warn	ChatWindow		İkaz et
 You have changed the name or the contents of this message. Do you want to save it or ignore the changes that you made?	AwayEditor		İsim veya mesaj metnini değiştirdiniz. Saklansın mı?

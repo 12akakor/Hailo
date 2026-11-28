@@ -72,19 +72,4 @@ DataContainer SNAC_Object::Packet()
 	return r;
 }
 
-//-------------------------------------------------------------------------
-
-void SNAC_Object::Dump() {
-	
-	DataContainer packet = Packet();
-	
-	// print it all
-	for( short i = 0; i < packet.length(); ++i ) {
-		printf( "%d%c", (int)packet[i], char(9) );
-		if( !((i+1) % 8) && i != packet.length()-1 )
-			printf( "\n" );
-	}
-	printf( "\n" );
-}
-
 //=========================================================================

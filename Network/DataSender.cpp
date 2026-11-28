@@ -117,7 +117,6 @@ void DataSenderWindow::DoSend() {
 
 void DataSenderWindow::DoData( bool which ) {
 
-	char bigString[2048];
 	char insText[50];
 	char value[50];
 	unsigned char theByte;
@@ -125,46 +124,49 @@ void DataSenderWindow::DoData( bool which ) {
 	char* i;
 	char* q;
 	int l = 1;
+	BString bigString;
 
 	// get the string
 	if( which ) {
-		strcpy( bigString, (char*)genView->inputString->Text() );
+		bigString = genView->inputString->Text();
 		genView->inputString->SetText("");
 	} else {
-		strcpy( bigString, (char*)genView->inputData->Text() );
+		bigString = genView->inputData->Text();
 		genView->inputData->SetText("");
 	}
-	i = bigString;
+	i = (char*)bigString.String();
 	q = i;
 
 	// do the string
 	if( which ) {
-		data << bigString;
-		for( short f = 0; f < (short)strlen(bigString); ++f )
+		for( int f = 0; bigString.String()[f] && base < 2048; ++f ) {
+			data << bigString.String()[f];
 			isChar[base++] = true;
+		}
 	}
 
 	// do the data
 	else {
 		if( i ) {
-			while( *i ) {
+			while( *i && base < 2048 ) {
 				if( *i == ',' ) {
-					strncpy( value, q, l );
-					value[l-1] = '\0';
-					//Say( HexStringToInt(value) );
-					data << (unsigned char)HexStringToInt(value);
-					isChar[base] = false;
-					++base;
+					if( l > 0 ) {
+						if( l > 49 ) l = 49;
+						strncpy( value, q, l );
+						value[l] = '\0';
+						data << (unsigned char)HexStringToInt(value);
+						isChar[base++] = false;
+					}
 					l = 0;
 					q = i+1;
 				}
 				++i; ++l;
 			}
-			if( i != q ) {
-				//Say( HexStringToInt(q) );
-				data << (unsigned char)HexStringToInt(q);
-				isChar[base] = false;
-				++base;
+			if( i != q && l > 0 && base < 2048 ) {
+				if( l > 49 ) l = 49;
+				BString tail( q, l );
+				data << (unsigned char)HexStringToInt( tail.String() );
+				isChar[base++] = false;
 			}
 		}
 	}

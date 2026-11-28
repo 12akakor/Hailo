@@ -429,10 +429,12 @@ void ConnectionPrefView::Save() {
 	else if( proxySOCKS5->Value() )
 		prefs->WriteInt32( "ProxyMode", (int32)NPM_SOCKS5_PROXY, true );
 	prefs->WriteString( "Host", BString(conHost->Text()), true );
-	sscanf( (char*)conPort->Text(), "%" B_PRId32, &port );
+	if( sscanf( (char*)conPort->Text(), "%" B_PRId32, &port ) != 1 || port <= 0 || port > 65535 )
+		port = prefs->ReadInt32( "Port", 5190, true );
 	prefs->WriteInt32( "Port", port, true );
 	prefs->WriteString( "ProxyHost", BString(proxyHost->Text()), true );
-	sscanf( (char*)proxyPort->Text(), "%" B_PRId32, &port );
+	if( sscanf( (char*)proxyPort->Text(), "%" B_PRId32, &port ) != 1 || port <= 0 || port > 65535 )
+		port = prefs->ReadInt32( "ProxyPort", 80, true );
 	prefs->WriteInt32( "ProxyPort", port, true );
 	prefs->WriteBool( "ProxyDNS", proxyDNS->Value(), true );
 	prefs->WriteBool( "ProxyAuth", needsAuth->Value(), true );
@@ -1145,7 +1147,6 @@ void PrefsWindow::MessageReceived( BMessage* message ) {
 			conPrefs->Save();
 			chatPrefs->Save();
 			colorPrefs->Save();
-			awayPrefs->Save();
 			keyPrefs->Save();
 
 			// make sure the language is up to date
@@ -1264,7 +1265,6 @@ void PrefsWindow::RefreshLangStrings() {
 	conPrefs->RefreshLangStrings();
 	chatPrefs->RefreshLangStrings();
 	colorPrefs->RefreshLangStrings();
-	awayPrefs->RefreshLangStrings();
 	keyPrefs->RefreshLangStrings();
 }
 

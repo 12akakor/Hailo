@@ -305,7 +305,13 @@ void UserManager::RemoveGroup( BString group, bool commitNow ) {
 	
 	printf( "RemoveGroup: %s\n", group.String() );
 	
-	// detach the group
+	// tell the server while the group is still attached, so its gid is known
+	GroupThang* ssiGroup = NULL;
+	for( GroupThang* g = front; g; g = g->next ) {
+		if( group == g->group ) { ssiGroup = g; break; }
+	}
+	if( !ssiGroup ) { lock.Unlock(); return; }
+	net->SSIRemoveGroup( ssiGroup->group );
 	DetachGroup( group, nukeGroup );
 	
 	if( nukeGroup ) {
@@ -322,9 +328,6 @@ void UserManager::RemoveGroup( BString group, bool commitNow ) {
 			delete tmp;	
 		}
 	}
-
-	// SSI delete group here!
-	net->SSIRemoveGroup(nukeGroup->group);
 
 	// now do the commitment, if needed
 	if( commitNow )
@@ -916,8 +919,8 @@ bool UserManager::BuddyPos( User user, BString& group, int& pos ) {
 	// try and get the group and buddy pointers, and the index within the group
 	success = FindBuddyAndGroupPtr( user, gPtr, bPtr, NULL, &pos );
 	if( !success ) {
-		return false;
 		lock.Unlock();
+		return false;
 	}
 		
 	// assign the group name and get outta here
@@ -1084,7 +1087,11 @@ void UserManager::DoChanges() {
 			}
 			
 			// now remove that change request from the list
-			(bak ? bak->next : changes) = iter->next;
+			ChangeThang* next = iter->next;
+			(bak ? bak->next : changes) = next;
+			delete iter;
+			iter = next;
+			continue;
 		}
 	
 		// next change!
