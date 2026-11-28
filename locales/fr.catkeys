@@ -1,0 +1,296 @@
+1	French	x-vnd.Hailo	3832089998
+Receiving report interval	Login		Recevant l'intervalle d'état
+Edit	BuddyListEditor		Éditent
+Enable web/e-mail links	PrefsWindow		Permettez les liens de web/e-mail
+Screen Name	BlockListEditor		Nom D'Écran
+That user is already on your buddy list.	PeopleEdit		Cet utilisateur est déjà sur votre liste de copain.
+Search by e-mail address	BuddyList		Recherche par adresse de E-mail
+No matches were found.	ResultsWindow		Aucune allumette n'a été trouvée.
+You have logged on too many times in too short a period! Wait a while, and try again.	Login		Vous avez entré trop de fois dans une période trop courte! Attendez un moment, et essayez encore.
+Setup	LoginBox		Préférences
+You are about to remove '%BUDDY' from your buddylist.	BuddyListEditor		Vous êtes sur le point de retirer ' %BUDDY ' de votre liste de copain.
+Some HTTPS proxy servers will disconnect Hailo! without warning.	PrefsWindow		Les serveurs de procuration d'un certain HTTPS débrancheront Hailo! sans avertissement.
+Receiving rate response	Login		Recevant la réponse de cadence
+Preferences	PrefsWindow		Préférences
+IRC-style /me actions	PrefsWindow		IRC-style / moi actions
+Default font color	PrefsWindow		Couleur de fonte de défaut
+Anonymous	ChatWindow		Anonyme
+Cancel	CustomAwayMsgEditor		Annulent
+Show font color and size attributes (default)	PrefsWindow		Montrez la couleur de fonte et classez les attributs (le défaut)
+There is no profile for this user.	InfoWindow		Il n'y a aucun profil pour cet utilisateur.
+Select All	ChatWindow		Choisissez Tout
+Cancel	PeopleEdit		Annulent
+That group already exists! Please choose a different group name.	PeopleEdit		Ce groupe existe déjà! Veuillez choisir un nom de groupe différent.
+Window	ChatWindow		Window
+People	BuddyList		Les gens
+About Hailo!	AboutBox		Au sujet De Hailo!
+Waiting for away message	InfoWindow		D' attente parti message
+Unblock	ChatWindow		Dégagent
+Away	InfoWindow		Loin
+Finalizing login	Login		Procédure de connexion de mener
+%COUNT matches found.	ResultsWindow		Les allumettes de %COUNT ont trouvé.
+Login	LoginBox		Se relient
+Anonymous	InfoFunctions		Anonyme
+days	MiscStuff		jours
+OK	AboutBox		Bien
+%USER went offline at %TIME	ChatWindow		%USER s'est attaqué en différé à %TIME
+No Away Messages Defined	BuddyList		Aucun Message Parti Défini
+Sending rate request	Login		Envoyant la demande de cadence
+Get Info	BuddyList		Obtenez L'Information
+These screen names will be imported:	ImporterWindow		Ces noms d'écran seront importés:
+Enter your away message:	CustomAwayMsgEditor		Écrivez votre message parti:Écrivez votre message parti:
+User Class	InfoWindow		Classe D'Utilisateur
+Cancel	ProfileEditor		Annulent
+Display IRC-style /me actions	PrefsWindow		Affichage IRC-style '/me' actions
+This is an invalid screen name, or this user is not signed on.	UserFunctions		C'est un nom incorrect d'écran, ou cet utilisateur n'est pas signé en fonction.
+version %VER	MiscStuff		version %VER
+Add Group	BuddyListEditor		Ajoutez Le Groupe
+minutes	MiscStuff		minutes
+Warning Level	BuddyList		D'avertissement Niveau
+Only in This Workspace	ChatWindow		Seulement dans cette zone de travail
+Away	BuddyList		Loin
+Chat Server	PrefsWindow		serveur de Causerie
+Save Chat Transcript	ChatWindow		Économiser La Transcription De Causerie
+Cancel	AwayEditor		Annulent
+Add to Buddy List	ChatWindow		Ajoutez à la liste de copain
+Message Info	AwayEditor		Information De Message
+The enter key:	PrefsWindow		La clé d'entrée:
+Connecting to authorization server	Login		Se relier au serveur d'autorisation
+Online Time	InfoWindow		En ligne Temps
+Quit	BuddyList		Quitté
+Edit	ChatWindow		Éditent
+Sending 'client ready' signal	Login		Envoyant à ' client prêt ' le signal
+Auto response from %USER	ChatWindow		Réponse automatique de %USER
+You were just warned by %USER! Your warning level has been increased to %WLEVEL.	InfoFunctions		Vous avez été juste avertis par %USER! Votre niveau d'avertissement a été grimpé jusqu' à %WLEVEL.
+Major Contributors:	AboutBox		Contribuants Principaux:
+Could not login, for an unknown reason. Sorry.	Login		Ne pourrait pas la procédure de connexion, pour une raison inconnue. Désolé.
+Ignore	AwayEditor		Ignorent
+Jump to Buddy List	ChatWindow		Branchez à la liste de copain
+Cancel	BuddyListEditor		Annulent
+hour	MiscStuff		heure
+Inserts a tab character	PrefsWindow		Insère un caractère de tabulateur
+Add	BlockListEditor		Ajoutent
+%USER is no longer away at %TIME	ChatWindow		%USER n'est plus parti à %TIME
+Play sound effects	PrefsWindow		Effets sains de jeu
+Edit Away Messages	BuddyList		Éditez Partis Les Messages
+%USER has been removed from your block list. This user will now be able to tell when you are online, and will be able to communicate normally with you.	ChatWindow		%USER a été retiré de votre liste de bloc. Cet utilisateur pourra maintenant dire quand vous êtes en ligne, et pourra communiquer normalement avec vous.
+Undo	ChatWindow		Défont
+Import	BuddyListEditor		Importation
+Username: messages from you	PrefsWindow		Username:  messages de vous
+[X-Translated-By]	AboutBox		tantalic
+There is no installed handler for 'text/html'.	FancyView		Il n'y a aucun dérouleur installé pour ' text/html '.
+Proxy Settings	PrefsWindow		Configurations De Procuration
+Behave!	InfoFunctions		Comportez-vous!
+Save	PeopleEdit		Subsistance
+Active	InfoWindow		Actif
+Are you sure you want to do this?	BuddyListEditor		Êtes-vous sûr vous voulez-vous faire ceci?
+%USER has been removed from your block list. This user will now be able to tell when you are online, and will be able to communicate normally with you.	BlockListEditor		%USER a été retiré de votre liste de bloc. Cet utilisateur pourra maintenant dire quand vous êtes en ligne, et pourra communiquer normalement avec vous.
+Close	BuddyListEditor		Se ferment
+Could not connect to the proxy server.	NetManager		N'a pas pu se relier au proxy server.
+Enable Hailo! deskbar icon	PrefsWindow		Permettez le graphisme deskbar de Hailo!
+seconds	MiscStuff		secondes
+BLT Buddylist File	ImporterWindow		Fichier de liste de copain de BLT
+Show Hailo! window entry in the deskbar	PrefsWindow		Montrez l'entrée de Window de Hailo! dans le deskbar
+Server:	PrefsWindow		Serveur:
+Add Buddy	BuddyListEditor		Ajoutez Le Copain
+The tab key:	PrefsWindow		La clé de tabulateur:
+Password:	PrefsWindow		Mot de passe:
+You entered an invalid or incorrect password.	Login		Vous avez entré un mot de passe incorrect ou incorrect.
+day	MiscStuff		jour
+Switches the window focus	PrefsWindow		Commute le foyer de Window
+hours	MiscStuff		heures
+Send	ChatWindow		Envoient
+There is no installed handler for 'text/x-email'.	LinkStringView		Il n'y a aucun dérouleur installé pour ' text/html '.
+Your message could not be sent to %USER, because you have blocked that user.	InfoFunctions		Votre message ne pourrait pas être envoyé à %USER, parce que vous avez bloqué cet utilisateur.
+Group	PeopleEdit		Groupe
+About Hailo!	BuddyList		Au sujet De Hailo!
+Edit Blocked Users	BlockListEditor		Éditez Bloqués Les Utilisateurs
+Online Time	BuddyList		En ligne Temps
+Close	ChatWindow		Se ferment
+Edit Buddy List	BuddyList		Éditez La Liste De Copain
+Chat Transcript	ChatWindow		Transcription De Causerie
+Save Password	LoginBox		Économiser Le Mot de passe
+That away message is currently in use.	AwayEditor		Ce message parti est actuel en service.
+Waiting for user information	InfoWindow		L'information d' attente d'utilisateur
+Connecting to server	Login		Se relier au serveur
+e-mail address	BuddyList		adresse de E-mail
+second	MiscStuff		seconde
+Default Encoding:	PrefsWindow		Codage De Défaut:
+Search Results	ResultsWindow		La Recherche Résulte
+Your attempt to warn %USER failed.	InfoFunctions		Votre tentative d'avertir %USER échoue.
+Save	AwayEditor		Subsistance
+Status	InfoWindow		Mode
+Normal	ChatWindow		Normale
+Buddy	PeopleEdit		Copain
+Get Info	ChatWindow		Obtenez L'Information
+Idle Time	BuddyList		De veille Temps
+Edit Your Profile	BuddyList		Éditez Votre Profil
+Name	AwayEditor		Nom
+Cancel	ChatWindow		Annulent
+Available	BuddyList		Disponible
+Password	LoginBox		Mot de passe
+Authentication required	PrefsWindow		L'authentification a exigé
+Buddy List	BuddyList		Liste De Copain
+Cancel	ColorPicker		Annulent
+Idle Time	InfoWindow		De veille Temps
+Cancel	PrefsWindow		Annulent
+Block	ChatWindow		Bloc
+Add to Buddy List	InfoWindow		Ajoutez à la liste de copain
+Remove	BlockListEditor		Retirent
+Cancel	LoginBox		Annulent
+IM Windows	PrefsWindow		IM Windows
+%USER has been added to your block list. This user will no longer be able to tell when you are online, and won't be able to communicate with you.	ChatWindow		%USER a été ajouté à votre liste de bloc. Cet utilisateur ne pourra plus dire quand vous êtes en ligne, et ne pourra pas communiquer avec vous.
+%USER went away at %TIME	ChatWindow		%USER s'est attaqué loin à %TIME
+Login Automatically	LoginBox		Reliez Automatiquement
+Warn	ChatWindow		Avertissent
+You have changed the name or the contents of this message. Do you want to save it or ignore the changes that you made?	AwayEditor		Vous avez changé le nom ou le contenu de ce message. Voulez-vous le sauvegarder ou ignorer les changements que vous avez faits?
+Buddy logon/logoff events	PrefsWindow		Événements du copain logon/logoff
+Popup on Message Receive	ChatWindow		Popup sur le message reçoivent
+(no messages)	ChatWindow		(aucuns messages)
+No information is available, because you have blocked this user.	UserFunctions		Aucune information n'est disponible, parce que vous avez bloqué cet utilisateur.
+Add Group	PeopleEdit		Ajoutez Le Groupe
+empty	ImporterWindow		vide
+Use Encoding	ChatWindow		Utilisez Encoder
+Contact	BuddyList		Contact
+OK	GenericInput		Bien
+Cut	ChatWindow		Coupe
+Unknown	UserFunctions		Inconnu
+GAIM Buddylist File	ImporterWindow		Fichier de liste de copain de GAIM
+Prefix the title bar with '>' when messages arrive	PrefsWindow		Préfixez la barre de titre avec ' > ' quand les messages arrivent
+HTTPS	PrefsWindow		HTTPS
+Connected to authorization server	Login		Relié au serveur d'autorisation
+Messages	AwayEditor		Messages
+Proxy Server	PrefsWindow		Proxy Serveur
+There was a problem saving the transcript file.	ChatWindow		Il y avait un problème sauvegardant le fichier de transcription.
+Translated by:	AboutBox		Traduit par:
+Add Buddy	PeopleEdit		Ajoutez Le Copain
+Show this window	ChatWindow		Montrez ce Window
+Logout	BuddyList		Sortie du système
+Presses the default button	PrefsWindow		Presses the default button
+Profile:	InfoWindow		Profil:
+Close	ResultsWindow		Se ferment
+Active	BuddyList		Actif
+Save	ProfileEditor		Subsistance
+Copy	ChatWindow		Copient
+Sending blocked users	Login		Envoyant le profil d'utilisateur
+Member Since	InfoWindow		Membre Depuis
+Cancel	GenericInput		Annulent
+There are currently no groups defined. You need to create a group before you can add buddies to your buddylist.	WindowManager		Il n'y a actuel aucun groupe défini. Vous devez créer un groupe avant que vous puissiez ajouter des copains à votre buddylist.
+Waiting for search results	ResultsWindow		La recherche d' attente résulte
+Get User Info	BuddyList		Obtenez L'Information D'Utilisateur
+Edit Blocked Users	BuddyList		Éditez Bloqués Les Utilisateurs
+Status	BuddyList		Mode
+Edit Buddy List	BuddyListEditor		Éditez La Liste De Copain
+Screen Name	BuddyList		Nom D'Écran
+Please give this message a name.	AwayEditor		Donnez s'il vous plaît à ce message un nom.
+Would you like to send this user a normal warning or an anonymous warning? (You will be identified as the sender with a normal warning, but anonymous warnings are less severe.)	ChatWindow		ez-vous envoyer à cet utilisateur un avertissement normal ou un avertissement anonyme? (vous serez identifiés comme expéditeur avec un avertissement normal, mais les avertissements anonymes sont moins graves.)
+Sending buddy list	Login		Envoyant la liste de copain
+You have been disconnected because someone else has logged on using your screen name.	InfoFunctions		Vous avez été débranchés parce que quelqu'un d'autre a entré en utilisant votre nom d'écran.
+%USER came online at %TIME	ChatWindow		%USER est venu en ligne à %TIME
+Could not connect to the server.	NetManager		N'a pas pu se relier au serveur.
+Show in all workspaces (default)	PrefsWindow		Montrez dans toutes les zones de travail (le défaut)
+SOCKS5	PrefsWindow		SOCKS5
+Preferences	BuddyList		Préférences
+Sending authorization data	Login		Envoyant des données d'autorisation
+Close	InfoWindow		Se ferment
+There is no installed handler for 'text/html'.	LinkStringView		Il n'y a aucun dérouleur installé pour ' text/html '.
+[new message]	AwayEditor		[nouveau message]
+User-specific Settings:	PrefsWindow		Configurations Utilisateur-Spécifiques:
+Username: messages to you	PrefsWindow		Username:  messages à vous
+Remove	AwayEditor		Retirent
+Port:	PrefsWindow		Port:
+Right now, your buddy list is empty. Do you have a different buddylist (from GAIM, a BLT file, or another BeAIM 1.x user) that you would like to import?	Hailo!		En ce moment, votre liste de copain est vide. Est-ce que vous avez-vous un buddylist différent (de GAIM, d'un fichier de BLT, ou d'un utilisateur différent de BeAIM 1.x) ce vous voudriez importer?
+%USER has been added to your block list. This user will no longer be able to tell when you are online, and won't be able to communicate with you.	BlockListEditor		%USER a été ajouté à votre liste de bloc. Cet utilisateur ne pourra plus dire quand vous êtes en ligne, et ne pourra pas communiquer avec vous.
+Receiving 'Host Ready' response	Login		Recevant la réponse prête de 'centre serveur'
+Receiving information responses	Login		Recevant des réponses de l'information
+Sending information requests	Login		Envoyant des demandes de l'information
+Save	ColorPicker		Subsistance
+Import Buddy List	ImporterWindow		Liste De Copain D'Importation
+AOL	UserFunctions		AOL
+Save	PrefsWindow		Subsistance
+You have been disconnected from the server.	Hailo!		Vous avez été démontés du serveur.
+You may have missed a few messages, because they were being sent too fast by the other user.	InfoFunctions		Vous avez pu avoir manqué quelques messages, parce qu'ils étaient envoyés trop à rapide par l'autre utilisateur.
+Add to Buddy List	ResultsWindow		Ajoutez à la liste de copain
+Idle	BuddyList		Ralenti
+Edit Group	PeopleEdit		Éditez Le Groupe
+The Text Magnification value must be a percentage between 50% and 150%. The value is being reset to its previous value.	PrefsWindow		La valeur de rapport optique des textes doit être un pourcentage entre 50% et 150%. La valeur est remise à l'état initial à sa valeur précédente.
+There is no installed handler for 'text/x-email'.	BitmapView		Il n'y a aucun dérouleur installé pour ' text/html '.
+Block User	BlockListEditor		Utilisateur De Bloc
+Text Magnification:	PrefsWindow		Rapport optique Des Textes:
+You are sending messages too fast! Slow down a bit or you might be disconnected.	InfoFunctions		Vous envoyez des messages trop rapides! Ralentissent un bit ou vous pourriez être débranchés.
+Language:	PrefsWindow		Langage:
+There is no installed handler for 'text/html'.	BitmapView		Il n'y a aucun dérouleur installé pour ' text/html '.
+minute	MiscStuff		minute
+In All Workspaces	ChatWindow		Dans Toutes les Zones de travail
+No	Hailo!		Aucun
+User Info	InfoWindow		Information D'Utilisateur
+Save Chat Transcript	WindowManager		Économiser La Transcription De Causerie
+Jump to Previous Chat Window	ChatWindow		Branchez au Window précédent de causerie
+Custom Away Message	CustomAwayMsgEditor		Message Parti De Coutume
+IM Window Colors:	PrefsWindow		Im Couleurs De Window:
+Enter your profile:	ProfileEditor		Écrivez votre profil:
+Paste	ChatWindow		Pâte
+Default background color	PrefsWindow		Couleur de fond de défaut
+Receiving host response	Login		Recevant la réponse de centre serveur
+Enable web/email links	ChatWindow		Permettez les liens de web/email
+Screen Name	LoginBox		Nom D'Écran
+Sending user profile	Login		Envoyant le profil d'utilisateur
+Jump to Next Chat Window	ChatWindow		Branchez au prochain Window de causerie
+Close	BlockListEditor		Se ferment
+Connected to server	Login		Relié au serveur
+You entered an invalid screen name.	Login		Vous avez écrit un nom incorrect d'écran.
+Yes	Hailo!		Oui
+Connection	PrefsWindow		Connexion
+Keys	PrefsWindow		Clés
+Unconfirmed Internet	UserFunctions		Non confirmé Internet
+Please enter a message!	CustomAwayMsgEditor		Veuillez écrire un message!
+Show timestamps for each message (default)	PrefsWindow		Montrez les horodateurs pour chaque message (le défaut)
+Proxy server authorization failure. Make sure you're using the correct username and password for your proxy server.	NetManager		Panne d'autorisation de proxy server. Assurez-vous que vous utilisez le username et le mot de passe corrects pour votre proxy server.
+None	PrefsWindow		Aucun
+OK	WindowManager		Bien
+Away Message:	InfoWindow		Message Parti:
+Show Font Colors and Sizes	ChatWindow		Montrez les couleurs et les tailles de fonte
+Popup when messages are received (default)	PrefsWindow		Popup quand des messages sont reçus (le défaut)
+User:	PrefsWindow		Utilisateur:
+New	AwayEditor		Nouveau
+For some reason, your message could not be sent to %USER. This user might be offline.	InfoFunctions		Pour quelque raison, votre message n'a pas pu être envoyé à %USER. Cet utilisateur pourrait être hors ligne.
+Edit Away Messages	AwayEditor		Éditez Partis Les Messages
+A message with that name already exists! Please give this message a unique name.	AwayEditor		Un message avec ce nom existe déjà! Donnez s'il vous plaît à ce message un seul nom.
+Edit Your Profile	ProfileEditor		Éditez Votre Profil
+General	PrefsWindow		Général
+Colors	PrefsWindow		Couleurs
+BeAIM 1.x User File	ImporterWindow		Fichier d'utilisateur de BeAIM 1.x
+Offline	BuddyList		En différé
+Global Settings:	PrefsWindow		Configurations Globales:
+Import	ImporterWindow		Importation
+Custom Away Message	BuddyList		Message Parti De Coutume
+Sending login data	Login		Envoyant des données de procédure de connexion
+Authorization response received	Decoder		Réponse d'autorisation reçue
+Contact User	BuddyList		Utilisateur De Contact
+Internet	UserFunctions		Internet
+Close	ImporterWindow		Se ferment
+You are about to remove the group '%GROUP' from your buddylist.	BuddyListEditor		Vous êtes sur le point de retirer le groupe ' %GROUP ' de votre liste de copain.
+Successfully received user information.	InfoWindow		L'information avec succès reçue d'utilisateur.
+Show the Buddy List in all workspaces	PrefsWindow		Montrez la liste de copain dans toutes les zones de travail
+Get Info	ResultsWindow		Obtenez L'Information
+Save	CustomAwayMsgEditor		Subsistance
+Warning Level	InfoWindow		D'avertissement Niveau
+Error	UserFunctions		Erreur
+Remove	BuddyListEditor		Retirent
+You are in away mode.	NameStatusView		Vous êtes en mode parti.
+Inserts a line break	PrefsWindow		Insère une rupture de ligne
+Show Timestamps	ChatWindow		Montrez Les Horodateurs
+Proxy DNS	PrefsWindow		Proxy DNS
+System Language	PrefsWindow		System Language
+Normal	RichEditor		Normal
+Bold	RichEditor		Bold
+Underline	RichEditor		Underline
+Font Family	RichEditor		Font Family
+Italic	RichEditor		Italic
+Size	RichEditor		Size
+Strikeout	RichEditor		Strikeout
+Get a Screen Name	LoginBox		Get a Screen Name
+Forgot Password?	LoginBox		Forgot Password?
+Font Size	RichEditor		Font Size
+has paused typing	ChatWindow		has paused typing
+is typing	ChatWindow		is typing
